@@ -1,0 +1,8 @@
+{
+  "model_name": "codebert_bcb",
+  "dataset": "bcb",
+  "f1": 0.8888696480367115,
+  "precision": 0.8748189177673625,
+  "recall": 0.9033790918690602,
+  "accuracy": 0.9691032603462553
+}

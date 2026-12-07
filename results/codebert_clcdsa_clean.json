@@ -1,0 +1,8 @@
+{
+  "model_name": "codebert_clcdsa",
+  "dataset": "clcdsa",
+  "f1": 0.913628223495702,
+  "precision": 0.9024127073973184,
+  "recall": 0.9251260290864252,
+  "accuracy": 0.9124952374040677
+}

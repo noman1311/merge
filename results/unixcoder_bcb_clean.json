@@ -1,0 +1,8 @@
+{
+  "model_name": "unixcoder_bcb",
+  "dataset": "bcb",
+  "f1": 0.9457353395402197,
+  "precision": 0.9484556155411983,
+  "recall": 0.9430306230200634,
+  "accuracy": 0.9851979702274347
+}

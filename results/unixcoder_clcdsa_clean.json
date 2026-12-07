@@ -1,0 +1,8 @@
+{
+  "model_name": "unixcoder_clcdsa",
+  "dataset": "clcdsa",
+  "f1": 0.9214313889169181,
+  "precision": 0.9323704680045297,
+  "recall": 0.9107460196569107,
+  "accuracy": 0.9223016492189343
+}
