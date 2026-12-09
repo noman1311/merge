@@ -1,0 +1,8 @@
+{
+  "model_name": "franken_unixcoder",
+  "dataset": "gptclonebench",
+  "f1": 0.6297047554654045,
+  "precision": 0.5042714474792444,
+  "recall": 0.8382,
+  "accuracy": 0.5071
+}

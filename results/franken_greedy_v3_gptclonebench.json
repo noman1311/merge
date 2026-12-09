@@ -1,0 +1,8 @@
+{
+  "model_name": "franken_greedy_v3",
+  "dataset": "gptclonebench",
+  "f1": 0.5296106656361704,
+  "precision": 0.5122407026723976,
+  "recall": 0.5482,
+  "accuracy": 0.5131
+}
