@@ -1,0 +1,8 @@
+{
+  "model_name": "merged_unixcoder_pcb",
+  "dataset": "bcb",
+  "f1": 0.9292266676021258,
+  "precision": 0.9260916687060797,
+  "recall": 0.9323829637451602,
+  "accuracy": 0.9805736899878675
+}

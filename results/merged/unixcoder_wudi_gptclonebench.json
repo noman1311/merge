@@ -1,0 +1,8 @@
+{
+  "model_name": "merged_unixcoder_wudi",
+  "dataset": "gptclonebench",
+  "f1": 0.3901154039136979,
+  "precision": 0.5232166890982504,
+  "recall": 0.311,
+  "accuracy": 0.5138
+}

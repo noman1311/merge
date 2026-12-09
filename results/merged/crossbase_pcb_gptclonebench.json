@@ -1,0 +1,8 @@
+{
+  "model_name": "merged_crossbase_pcb",
+  "dataset": "gptclonebench",
+  "f1": 0.6363769602814011,
+  "precision": 0.5021975479990747,
+  "recall": 0.8684,
+  "accuracy": 0.5038
+}

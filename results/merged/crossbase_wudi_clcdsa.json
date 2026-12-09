@@ -1,0 +1,8 @@
+{
+  "model_name": "merged_crossbase_wudi",
+  "dataset": "clcdsa",
+  "f1": 0.4100579005332083,
+  "precision": 0.514263052812953,
+  "recall": 0.340967613244841,
+  "accuracy": 0.5091986138577934
+}

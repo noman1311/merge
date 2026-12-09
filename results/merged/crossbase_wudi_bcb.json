@@ -1,0 +1,8 @@
+{
+  "model_name": "merged_crossbase_wudi",
+  "dataset": "bcb",
+  "f1": 0.9438471149277632,
+  "precision": 0.9437308653270929,
+  "recall": 0.9439633931714185,
+  "accuracy": 0.9846370866793768
+}

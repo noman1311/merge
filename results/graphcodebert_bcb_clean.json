@@ -1,0 +1,8 @@
+{
+  "model_name": "graphcodebert_bcb",
+  "dataset": "bcb",
+  "f1": 0.8895691278514862,
+  "precision": 0.8696850989424839,
+  "recall": 0.9103836677226329,
+  "accuracy": 0.9690840025420302
+}

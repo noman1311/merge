@@ -1,3 +1,31 @@
-.venv
-/training/__pycache__
-/data/__pycache__
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Model checkpoints and backups (large binaries; reproduced via scripts)
+/checkpoints/
+/backups/
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.ckpt
+
+# Datasets and dataset caches (downloaded separately; see docs/DATA.md)
+/data/
+*.pkl
+
+# Experiment logs
+/logs/
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db

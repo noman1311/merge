@@ -1,0 +1,8 @@
+{
+  "model_name": "merged_unixcoder_wudi",
+  "dataset": "clcdsa",
+  "f1": 0.7577246883404732,
+  "precision": 0.7329706276164811,
+  "recall": 0.7842091901497842,
+  "accuracy": 0.7491245895095887
+}

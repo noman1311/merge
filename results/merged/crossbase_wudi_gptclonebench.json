@@ -1,0 +1,8 @@
+{
+  "model_name": "merged_crossbase_wudi",
+  "dataset": "gptclonebench",
+  "f1": 0.5262425447316104,
+  "precision": 0.5231225296442688,
+  "recall": 0.5294,
+  "accuracy": 0.5234
+}

@@ -1,0 +1,8 @@
+{
+  "model_name": "merged_unixcoder_pcb",
+  "dataset": "clcdsa",
+  "f1": 0.7582871648538976,
+  "precision": 0.7751932110925898,
+  "recall": 0.7421027817067422,
+  "accuracy": 0.7633216611934612
+}

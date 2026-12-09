@@ -1,0 +1,8 @@
+{
+  "model_name": "merged_codebert_wudi",
+  "dataset": "bcb",
+  "f1": 0.8853364002300173,
+  "precision": 0.8901005069821222,
+  "recall": 0.880623020063358,
+  "accuracy": 0.968799949929709
+}

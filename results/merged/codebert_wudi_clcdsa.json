@@ -1,0 +1,8 @@
+{
+  "model_name": "merged_codebert_wudi",
+  "dataset": "clcdsa",
+  "f1": 0.7565540289639807,
+  "precision": 0.7750599155476091,
+  "recall": 0.7389112537627389,
+  "accuracy": 0.7621060652793149
+}

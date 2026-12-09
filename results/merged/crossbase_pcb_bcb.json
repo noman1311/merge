@@ -1,0 +1,8 @@
+{
+  "model_name": "merged_crossbase_pcb",
+  "dataset": "bcb",
+  "f1": 0.9267333563297688,
+  "precision": 0.9085559688873859,
+  "recall": 0.9456529391059486,
+  "accuracy": 0.9795482119128777
+}

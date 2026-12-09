@@ -1,0 +1,8 @@
+{
+  "model_name": "merged_unixcoder_dare_ties",
+  "dataset": "clcdsa",
+  "f1": 0.8309885931558936,
+  "precision": 0.8732568825668279,
+  "recall": 0.7926232183657926,
+  "accuracy": 0.8387067510931292
+}

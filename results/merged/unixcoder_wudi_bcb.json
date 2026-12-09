@@ -1,0 +1,8 @@
+{
+  "model_name": "merged_unixcoder_wudi",
+  "dataset": "bcb",
+  "f1": 0.9387426447816661,
+  "precision": 0.9439629860307857,
+  "recall": 0.9335797254487856,
+  "accuracy": 0.9833347776686502
+}

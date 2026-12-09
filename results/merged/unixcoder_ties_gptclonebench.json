@@ -1,0 +1,8 @@
+{
+  "model_name": "merged_unixcoder_ties",
+  "dataset": "gptclonebench",
+  "f1": 0.49963958397693337,
+  "precision": 0.5149649755890469,
+  "recall": 0.4852,
+  "accuracy": 0.5141
+}

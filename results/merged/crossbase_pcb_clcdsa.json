@@ -1,0 +1,8 @@
+{
+  "model_name": "merged_crossbase_pcb",
+  "dataset": "clcdsa",
+  "f1": 0.6251016495199159,
+  "precision": 0.5310230311941491,
+  "recall": 0.7596924527617597,
+  "accuracy": 0.5441424605838489
+}
