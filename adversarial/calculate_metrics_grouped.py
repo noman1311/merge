@@ -23,14 +23,37 @@ def main():
         raise ValueError("Clean predictions contain duplicate sample_index values")
 
     paired = []
+
+    identity_fields = [
+        "sample_id",
+        "function_id_a",
+        "function_id_b",
+    ]
+
     for r in adv:
         idx = int(r["sample_index"])
+
         if idx not in clean_by_idx:
-            raise ValueError(f"Adversarial sample_index {idx} missing from clean predictions")
+            raise ValueError(
+                f"Adversarial sample_index {idx} missing from clean predictions"
+            )
+
         c = clean_by_idx[idx]
+
         if int(c["label"]) != int(r["label"]):
             raise ValueError(f"Label mismatch at sample_index={idx}")
+
+        # Verify that this is actually the same original example.
+        for field in identity_fields:
+            if field in c and field in r:
+                if str(c[field]) != str(r[field]):
+                    raise ValueError(
+                        f"{field} mismatch at sample_index={idx}: "
+                        f"clean={c[field]}, adversarial={r[field]}"
+                    )
+
         paired.append((idx, c, r))
+
     if not paired:
         raise ValueError("No paired adversarial rows")
 
@@ -39,18 +62,40 @@ def main():
     clean_preds = [int(c["prediction"]) for _, c, _ in paired]
     prec, rec, f1, _ = precision_recall_fscore_support(labels, adv_preds, average="binary", zero_division=0)
     grouped = defaultdict(list)
+
     for idx, c, r in paired:
-        grouped[idx].append((int(c["label"]), int(c["prediction"]), int(r["prediction"])))
+        grouped[idx].append((
+            int(c["label"]),
+            int(c["prediction"]),
+            int(r["prediction"]),
+        ))
 
     original_eligible = 0
     original_success = 0
     original_flip = 0
+
     for idx, variants in grouped.items():
+        variant_labels = {x[0] for x in variants}
+        clean_predictions = {x[1] for x in variants}
+
+        if len(variant_labels) != 1:
+            raise ValueError(
+                f"Inconsistent labels for original sample {idx}"
+            )
+
+        if len(clean_predictions) != 1:
+            raise ValueError(
+                f"Inconsistent clean predictions for original sample {idx}"
+            )
+
         label, clean_pred, _ = variants[0]
+
         if clean_pred == label:
             original_eligible += 1
+
             if any(adv_pred != label for _, _, adv_pred in variants):
                 original_success += 1
+
         if any(adv_pred != clean_pred for _, _, adv_pred in variants):
             original_flip += 1
 

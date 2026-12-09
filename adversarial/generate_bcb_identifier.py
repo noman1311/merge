@@ -29,7 +29,7 @@ def main():
 
     stats = {"test_examples_considered": min(limit, len(dataset)), "variants_written": 0,
              "unchanged_or_skipped": 0, "parse_failed": 0, "no_candidate": 0,
-             "ast_validated_variants": 0}
+             "syntax_validated_variants": 0}
     with output.open("w", encoding="utf-8") as f:
         for i, sample in enumerate(dataset.samples[:limit]):
             sample_idx, id_a, id_b, label, clone_type, raw_line = sample
@@ -62,7 +62,7 @@ def main():
                 }
                 f.write(json.dumps(row, ensure_ascii=False) + "\n")
                 stats["variants_written"] += 1
-                stats["ast_validated_variants"] += 1
+                stats["syntax_validated_variants"] += 1
 
     stats["output_jsonl"] = str(output)
     stats["seed"] = args.seed

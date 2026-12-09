@@ -1,0 +1,11 @@
+{
+  "test_examples_considered": 200,
+  "variants_written": 205,
+  "unchanged_or_skipped": 195,
+  "parse_failed": 0,
+  "no_candidate": 195,
+  "ast_validated_variants": 205,
+  "output_jsonl": "results\\adversarial\\attacked_bcb_identifier_pilot.jsonl",
+  "seed": 2027,
+  "validation_note": "AST parse success before/after is a syntax check, not a proof of behavioral equivalence."
+}
