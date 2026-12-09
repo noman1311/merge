@@ -1,0 +1,8 @@
+{
+  "model_name": "franken_greedy_v3",
+  "dataset": "clcdsa",
+  "f1": 0.6109401282493885,
+  "precision": 0.5134514476202234,
+  "recall": 0.7541254125412541,
+  "accuracy": 0.5195039642941379
+}

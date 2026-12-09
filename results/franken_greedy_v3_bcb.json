@@ -1,0 +1,8 @@
+{
+  "model_name": "franken_greedy_v3",
+  "dataset": "bcb",
+  "f1": 0.8641457274028731,
+  "precision": 0.8113933438398072,
+  "recall": 0.9242344244984161,
+  "accuracy": 0.9602518920792651
+}
