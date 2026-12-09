@@ -1,0 +1,15 @@
+{
+  "paired_adversarial_examples": 319,
+  "clean_accuracy_on_attacked_subset": 0.9811912225705329,
+  "adversarial_accuracy": 0.9811912225705329,
+  "adversarial_precision": 1.0,
+  "adversarial_recall": 0.8666666666666667,
+  "adversarial_f1": 0.9285714285714286,
+  "accuracy_degradation": 0.0,
+  "prediction_flip_rate": 0.0,
+  "attack_success_rate": 0.0,
+  "initially_correct_examples": 313,
+  "successful_attacks": 0,
+  "prediction_flips": 0,
+  "attack_success_rate_definition": "successful misclassifications / examples correctly classified cleanly, restricted to attacked examples"
+}
