@@ -1,0 +1,8 @@
+{
+  "model_name": "franken_unixcoder",
+  "dataset": "clcdsa",
+  "f1": 0.7330740625088711,
+  "precision": 0.6022247615494042,
+  "recall": 0.9365683821129366,
+  "accuracy": 0.6587985557994811
+}
