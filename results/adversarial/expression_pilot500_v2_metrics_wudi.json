@@ -1,0 +1,16 @@
+{
+  "paired_adversarial_variants": 990,
+  "unique_original_examples_attacked": 339,
+  "clean_accuracy_on_attacked_variants": 0.9797979797979798,
+  "adversarial_variant_accuracy": 0.9797979797979798,
+  "adversarial_precision": 1.0,
+  "adversarial_recall": 0.84375,
+  "adversarial_f1": 0.9152542372881356,
+  "variant_level_prediction_flip_rate": 0.0,
+  "variant_level_asr": 0.0,
+  "original_level_prediction_flip_rate": 0.0,
+  "original_level_worst_case_asr": 0.0,
+  "original_examples_initially_correct": 335,
+  "original_examples_successfully_attacked": 0,
+  "metric_note": "Original-level success means at least one generated variant for that original pair is misclassified. Variant rows are not treated as independent originals."
+}

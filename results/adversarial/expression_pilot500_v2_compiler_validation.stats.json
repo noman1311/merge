@@ -1,0 +1,15 @@
+{
+  "input_jsonl": "results\\adversarial\\attacked_bcb_expression_pilot500_v2.jsonl",
+  "output_jsonl": "results\\adversarial\\expression_pilot500_v2_compiler_validation.jsonl",
+  "variants_processed": 990,
+  "validation_status_counts": {
+    "compiled_and_bytecode_identical": 5,
+    "compiled_but_bytecode_different": 32,
+    "original_not_compilable_in_isolation": 953
+  },
+  "both_compiled": 37,
+  "bytecode_identical": 5,
+  "bytecode_different": 32,
+  "not_compilable_or_inconclusive": 953,
+  "note": "Compilation and identical class-file hashes are evidence for this isolated wrapper/compiler setup, not universal proof of behavioral equivalence. Missing dependencies may prevent standalone compilation."
+}

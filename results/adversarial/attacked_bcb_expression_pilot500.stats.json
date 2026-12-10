@@ -1,0 +1,17 @@
+{
+  "test_examples_considered": 500,
+  "side_attempts": 1000,
+  "variants_written": 423,
+  "unchanged_or_skipped": 577,
+  "parse_failed": 0,
+  "unique_original_pairs_attacked": 338,
+  "attacked_side_a": 221,
+  "attacked_side_b": 202,
+  "skip_reasons": {
+    "no_safe_simple_commutative_expression": 576,
+    "transformation_no_change": 1
+  },
+  "coverage_rate": 0.676,
+  "output_jsonl": "results\\adversarial\\attacked_bcb_expression_pilot500.jsonl",
+  "validation_note": "AST parse success before/after is a syntax check, not a proof of behavioral equivalence. Type resolution is not performed."
+}

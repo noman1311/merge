@@ -1,0 +1,39 @@
+{
+  "clean_file": "results/adversarial/clean_bcb_full_pcb.jsonl",
+  "adversarial_file": "results/adversarial/pred_expression_pilot500_v2_pcb.jsonl",
+  "operator_results": {
+    "!=": {
+      "variants": 608,
+      "unique_originals": 261,
+      "initially_correct_originals": 258,
+      "successful_originals": 0,
+      "original_level_worst_case_asr_percent": 0.0,
+      "flipped_variants": 0
+    },
+    "&": {
+      "variants": 20,
+      "unique_originals": 11,
+      "initially_correct_originals": 9,
+      "successful_originals": 0,
+      "original_level_worst_case_asr_percent": 0.0,
+      "flipped_variants": 0
+    },
+    "*": {
+      "variants": 24,
+      "unique_originals": 24,
+      "initially_correct_originals": 22,
+      "successful_originals": 0,
+      "original_level_worst_case_asr_percent": 0.0,
+      "flipped_variants": 0
+    },
+    "==": {
+      "variants": 338,
+      "unique_originals": 184,
+      "initially_correct_originals": 181,
+      "successful_originals": 0,
+      "original_level_worst_case_asr_percent": 0.0,
+      "flipped_variants": 0
+    }
+  },
+  "asr_definition": "For each operator, an initially correct original is successful if at least one of its variants using that operator is incorrect."
+}
