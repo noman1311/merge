@@ -1,0 +1,13 @@
+{
+  "input_jsonl": "results\\adversarial\\attacked_bcb_identifier_diagnostic_v3.jsonl",
+  "output_jsonl": "results\\adversarial\\semantic_validation_v3_test.jsonl",
+  "variants_processed": 10,
+  "validation_status_counts": {
+    "original_not_compilable_in_isolation": 10
+  },
+  "both_compiled": 0,
+  "bytecode_identical": 0,
+  "bytecode_different": 0,
+  "not_compilable_or_inconclusive": 10,
+  "note": "Compilation and identical class-file hashes are evidence for this isolated wrapper/compiler setup, not universal proof of behavioral equivalence. Missing dependencies may prevent standalone compilation."
+}

@@ -1,0 +1,21 @@
+{
+  "test_examples_considered": 200,
+  "side_attempts": 400,
+  "variants_written": 314,
+  "unchanged_or_skipped": 86,
+  "parse_failed": 0,
+  "no_candidate": 86,
+  "syntax_validated_variants": 314,
+  "unique_original_pairs_attacked": 194,
+  "attacked_side_a": 155,
+  "attacked_side_b": 159,
+  "skip_reasons": {
+    "no_parameters": 78,
+    "unsupported_nested_declaration": 7,
+    "reference_position_missing": 1
+  },
+  "coverage_rate": 0.97,
+  "output_jsonl": "results\\adversarial\\attacked_bcb_identifier_diagnostic_v3.jsonl",
+  "seed": 2027,
+  "validation_note": "AST parse success before/after is a syntax check, not a proof of behavioral equivalence."
+}

@@ -5,6 +5,7 @@ code_b, label, sample_index, sample_id, and attack_id fields.
 """
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import torch
@@ -12,6 +13,10 @@ from sklearn.metrics import accuracy_score, precision_recall_fscore_support
 from torch.amp import autocast
 from tqdm import tqdm
 from transformers import AutoTokenizer
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
 from clonemerging.data.bigclonebench_loader import (
     DEFAULT_DATASET_DIR,

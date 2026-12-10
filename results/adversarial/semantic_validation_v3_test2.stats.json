@@ -1,0 +1,14 @@
+{
+  "input_jsonl": "results\\adversarial\\attacked_bcb_identifier_diagnostic_v3.jsonl",
+  "output_jsonl": "results\\adversarial\\semantic_validation_v3_test2.jsonl",
+  "variants_processed": 10,
+  "validation_status_counts": {
+    "compiled_and_bytecode_identical": 1,
+    "original_not_compilable_in_isolation": 9
+  },
+  "both_compiled": 1,
+  "bytecode_identical": 1,
+  "bytecode_different": 0,
+  "not_compilable_or_inconclusive": 9,
+  "note": "A failed standalone compilation is inconclusive when the extracted snippet needs surrounding parameters, imports, project classes, or dependencies. Identical class-file hashes are evidence only under this wrapper/compiler setup, not universal proof of equivalence."
+}

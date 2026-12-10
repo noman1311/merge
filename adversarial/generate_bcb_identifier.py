@@ -3,7 +3,12 @@ import argparse
 from collections import Counter
 import json
 import random
+import sys
 from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
 from clonemerging.data.bigclonebench_loader import DEFAULT_DATASET_DIR, BigCloneBenchDataset
 from adversarial.attacks.java_identifier_rename import rename_one_parameter
