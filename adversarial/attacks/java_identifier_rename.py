@@ -64,19 +64,37 @@ def _fresh_name(used: set[str], seed: int) -> str:
     return candidate
 
 
-def _qualifier_offset(source: str, node, old: str) -> Optional[int]:
-    """Locate `old.` immediately before an AST node's member/method name."""
-    pos = getattr(node, "position", None)
-    if pos is None:
+def _qualifier_offset(source: str, node, old: str, tokens=None) -> Optional[int]:
+    """Locate the receiver identifier for an AST-qualified access.
+
+    In javalang, both MemberReference and MethodInvocation positions point to
+    the qualifier/receiver token in expressions such as ``obj.field`` and
+    ``obj.method()``. They do not point to the member or method name.
+    """
+    node_pos = getattr(node, "position", None)
+    if node_pos is None:
         return None
-    end = _line_col_to_offset(source, pos.line, pos.column)
-    if end is None:
+
+    offset = _line_col_to_offset(source, node_pos.line, node_pos.column)
+    if offset is None:
         return None
-    prefix = old + "."
-    start = end - len(prefix)
-    if start >= 0 and source[start:end] == prefix:
-        return start
-    return None
+
+    if source[offset:offset + len(old)] != old:
+        return None
+
+    # Confirm that the AST position begins an identifier token with the
+    # expected spelling. This guards against stale or unexpected positions.
+    if tokens is not None:
+        matching = any(
+            isinstance(token, Identifier)
+            and token.value == old
+            and token.position == node_pos
+            for token in tokens
+        )
+        if not matching:
+            return None
+
+    return offset
 
 
 def rename_one_parameter(source: str, seed: int = 0) -> RenameResult:
@@ -85,8 +103,11 @@ def rename_one_parameter(source: str, seed: int = 0) -> RenameResult:
 
     try:
         wrapped, tree = _parse_wrapped(source)
-        tokens = [t for t in javalang.tokenizer.tokenize(wrapped)
-                  if isinstance(t, Identifier)]
+        # Keep the complete token stream: punctuation such as `::` and `.`
+        # is required for detecting unsupported reference forms and locating
+        # qualified parameter uses. Filter identifiers only where needed.
+        tokens = list(javalang.tokenizer.tokenize(wrapped))
+        identifier_tokens = [t for t in tokens if isinstance(t, Identifier)]
     except Exception as exc:
         return RenameResult(source, False, reason=f"java_parse_failed:{type(exc).__name__}")
 
@@ -148,7 +169,7 @@ def rename_one_parameter(source: str, seed: int = 0) -> RenameResult:
 
             ref_offsets = []
             unsafe = False
-                        # Method references such as p::method and p::new are not
+            # Method references such as p::method and p::new are not
             # currently rewritten. Skip rather than risk leaving a stale
             # reference after renaming the parameter.
             for token_index, token in enumerate(tokens[:-1]):
@@ -174,7 +195,7 @@ def rename_one_parameter(source: str, seed: int = 0) -> RenameResult:
                     ref_offsets.append(off)
                 # Parameter used as receiver: parameter.field
                 elif getattr(ref, "qualifier", None) == old:
-                    off = _qualifier_offset(source, ref, old)
+                    off = _qualifier_offset(source, ref, old, tokens)
                     if off is None:
                         unsafe = True
                         break
@@ -185,7 +206,7 @@ def rename_one_parameter(source: str, seed: int = 0) -> RenameResult:
             # Parameter used as method receiver: parameter.method(...)
             for call in invocations:
                 if getattr(call, "qualifier", None) == old:
-                    off = _qualifier_offset(source, call, old)
+                    off = _qualifier_offset(source, call, old, tokens)
                     if off is None:
                         unsafe = True
                         break
@@ -196,7 +217,7 @@ def rename_one_parameter(source: str, seed: int = 0) -> RenameResult:
             # Find exactly one parameter declaration token between method start
             # and body opening brace. This avoids editing same-spelled type names.
             declaration_offsets = []
-            for tok in tokens:
+            for tok in identifier_tokens:
                 if tok.value != old or tok.position is None:
                     continue
                 off = _line_col_to_offset(source, tok.position.line, tok.position.column)
