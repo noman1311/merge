@@ -1,0 +1,21 @@
+{
+  "test_examples_considered": 415416,
+  "side_attempts": 830832,
+  "variants_written": 650454,
+  "unchanged_or_skipped": 180378,
+  "parse_failed": 0,
+  "no_candidate": 180378,
+  "syntax_validated_variants": 650454,
+  "unique_original_pairs_attacked": 395913,
+  "attacked_side_a": 325606,
+  "attacked_side_b": 324848,
+  "skip_reasons": {
+    "no_parameters": 160336,
+    "unsupported_nested_declaration": 17309,
+    "reference_position_missing": 2733
+  },
+  "coverage_rate": 0.9530518805245826,
+  "output_jsonl": "results\\adversarial\\attacked_bcb_identifier_full.jsonl",
+  "seed": 2027,
+  "validation_note": "AST parse success before/after is a syntax check, not a proof of behavioral equivalence."
+}

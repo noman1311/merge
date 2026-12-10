@@ -1,0 +1,10 @@
+{
+  "input_jsonl": "results\\adversarial\\attacked_bcb_identifier_diagnostic_v3.jsonl",
+  "total_variants": 314,
+  "passed": 314,
+  "failed": 0,
+  "pass_rate": 1.0,
+  "failure_reasons": {},
+  "first_failures": [],
+  "scope_note": "Checks syntax, lexical token changes, parameter declarations, untouched pair side, and metadata. It does not prove behavioral equivalence or resolve all Java scopes."
+}

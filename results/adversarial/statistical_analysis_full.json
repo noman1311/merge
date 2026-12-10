@@ -1,0 +1,107 @@
+{
+  "analysis": "Full BCB identifier-renaming adversarial robustness",
+  "models": {
+    "ties": {
+      "model": "TIES",
+      "clean_test_examples": 415416,
+      "paired_adversarial_variants": 650454,
+      "unique_original_examples_attacked": 395913,
+      "unique_original_clean_accuracy_on_attacked": 0.9640779666239805,
+      "original_level_worst_case_adversarial_accuracy": 0.9599634263083051,
+      "original_examples_initially_correct": 381691,
+      "original_examples_successfully_attacked": 3254,
+      "original_level_worst_case_asr": 0.008525220662787438,
+      "original_level_asr_95pct_wilson_ci": [
+        0.008238460515595951,
+        0.008821873425341593
+      ],
+      "original_level_prediction_flip_rate": 0.0161702192148275,
+      "clean_correct_to_adv_failure": 3254,
+      "clean_wrong_to_adv_all_variants_correct": 1625,
+      "clean_vs_worst_case_adversarial_mcnemar_exact_p": 0.0,
+      "note": "Original-level worst-case adversarial correctness requires every generated variant for an original pair to be correct. ASR denominator includes only attacked originals classified correctly in the clean run."
+    },
+    "wudi": {
+      "model": "WUDI",
+      "clean_test_examples": 415416,
+      "paired_adversarial_variants": 650454,
+      "unique_original_examples_attacked": 395913,
+      "unique_original_clean_accuracy_on_attacked": 0.9835494161596108,
+      "original_level_worst_case_adversarial_accuracy": 0.98040731170737,
+      "original_examples_initially_correct": 389400,
+      "original_examples_successfully_attacked": 1479,
+      "original_level_worst_case_asr": 0.003798151001540832,
+      "original_level_asr_95pct_wilson_ci": [
+        0.0036097837346160096,
+        0.003996308305269292
+      ],
+      "original_level_prediction_flip_rate": 0.005036460030360205,
+      "clean_correct_to_adv_failure": 1479,
+      "clean_wrong_to_adv_all_variants_correct": 235,
+      "clean_vs_worst_case_adversarial_mcnemar_exact_p": 0.0,
+      "note": "Original-level worst-case adversarial correctness requires every generated variant for an original pair to be correct. ASR denominator includes only attacked originals classified correctly in the clean run."
+    },
+    "pcb": {
+      "model": "PCB",
+      "clean_test_examples": 415416,
+      "paired_adversarial_variants": 650454,
+      "unique_original_examples_attacked": 395913,
+      "unique_original_clean_accuracy_on_attacked": 0.9809124731948685,
+      "original_level_worst_case_adversarial_accuracy": 0.9786114626193129,
+      "original_examples_initially_correct": 388356,
+      "original_examples_successfully_attacked": 1206,
+      "original_level_worst_case_asr": 0.0031053981398510644,
+      "original_level_asr_95pct_wilson_ci": [
+        0.002935253767551819,
+        0.003285372571530811
+      ],
+      "original_level_prediction_flip_rate": 0.004475730779236853,
+      "clean_correct_to_adv_failure": 1206,
+      "clean_wrong_to_adv_all_variants_correct": 295,
+      "clean_vs_worst_case_adversarial_mcnemar_exact_p": 0.0,
+      "note": "Original-level worst-case adversarial correctness requires every generated variant for an original pair to be correct. ASR denominator includes only attacked originals classified correctly in the clean run."
+    }
+  },
+  "paired_model_comparisons": {
+    "TIES_vs_WUDI": {
+      "common_original_examples": 395913,
+      "common_clean_correct_eligible_examples": 380408,
+      "TIES_successful_attacks": 2931,
+      "WUDI_successful_attacks": 1276,
+      "TIES_asr_on_common_eligible": 0.007704885281066645,
+      "WUDI_asr_on_common_eligible": 0.0033542932851044144,
+      "discordant_m1_only_success": 2350,
+      "discordant_m2_only_success": 695,
+      "paired_mcnemar_exact_p": 0.0,
+      "note": "Paired comparison restricted to original pairs both models classified correctly before attack.",
+      "paired_mcnemar_holm_adjusted_p": 0.0
+    },
+    "TIES_vs_PCB": {
+      "common_original_examples": 395913,
+      "common_clean_correct_eligible_examples": 380563,
+      "TIES_successful_attacks": 2996,
+      "PCB_successful_attacks": 833,
+      "TIES_asr_on_common_eligible": 0.007872546726823155,
+      "PCB_asr_on_common_eligible": 0.0021888622908690547,
+      "discordant_m1_only_success": 2396,
+      "discordant_m2_only_success": 233,
+      "paired_mcnemar_exact_p": 0.0,
+      "note": "Paired comparison restricted to original pairs both models classified correctly before attack.",
+      "paired_mcnemar_holm_adjusted_p": 0.0
+    },
+    "WUDI_vs_PCB": {
+      "common_original_examples": 395913,
+      "common_clean_correct_eligible_examples": 387749,
+      "WUDI_successful_attacks": 1323,
+      "PCB_successful_attacks": 991,
+      "WUDI_asr_on_common_eligible": 0.0034120010625430367,
+      "PCB_asr_on_common_eligible": 0.0025557770619653434,
+      "discordant_m1_only_success": 766,
+      "discordant_m2_only_success": 434,
+      "paired_mcnemar_exact_p": 0.0,
+      "note": "Paired comparison restricted to original pairs both models classified correctly before attack.",
+      "paired_mcnemar_holm_adjusted_p": 0.0
+    }
+  },
+  "multiple_comparison_note": "Holm-adjusted p-values are included for the three pairwise model comparisons."
+}

@@ -29,3 +29,28 @@ __pycache__/
 # OS and editor artifacts
 .DS_Store
 Thumbs.db
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Java / Maven
+**/target/
+**/.classpath
+**/.project
+**/.settings/
+
+# IDE
+.idea/
+.vscode/
+
+# Experiment outputs
+adversarial/results/
+adversarial/logs/
+
+# Generated datasets
+adversarial/datasets/
+
+# Large model files
+checkpoints/

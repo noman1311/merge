@@ -1,0 +1,10 @@
+{
+  "model_name": "merged_unixcoder_wudi",
+  "dataset": "bcb",
+  "examples": 415416,
+  "accuracy": 0.9833347776686502,
+  "precision": 0.9438839960857575,
+  "recall": 0.9336677226328758,
+  "f1": 0.9387480645874806,
+  "predictions_file": "results\\adversarial\\clean_bcb_full_wudi.jsonl"
+}

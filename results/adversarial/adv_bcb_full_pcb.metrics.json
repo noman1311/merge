@@ -1,0 +1,10 @@
+{
+  "model_name": "merged_unixcoder_pcb",
+  "dataset": "bcb",
+  "examples": 650454,
+  "accuracy": 0.9804321289437838,
+  "precision": 0.9293153437935041,
+  "recall": 0.9369453033484946,
+  "f1": 0.9331147265312986,
+  "predictions_file": "results\\adversarial\\adv_bcb_full_pcb.jsonl"
+}

@@ -1,0 +1,10 @@
+{
+  "model_name": "merged_unixcoder_ties",
+  "dataset": "bcb",
+  "examples": 415416,
+  "accuracy": 0.9630466809174418,
+  "precision": 0.8290720373280007,
+  "recall": 0.919376979936642,
+  "f1": 0.8718924467365996,
+  "predictions_file": "results\\adversarial\\clean_bcb_full_ties.jsonl"
+}
