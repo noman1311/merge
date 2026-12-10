@@ -1,20 +1,30 @@
 public class Sample {
 
-    public static int calculate(int number) {
+    public static int calculate(int a, int b) {
+        return a + b;
+    }
 
-        int result = number + 10;
+    public static int calculateWithLiteral(int a) {
+        return a + 10;
+    }
 
-        if (result > 15) {
-            result = result * 2;
-        }
+    public static String concatenate(String a, String b) {
+        return a + b;
+    }
 
-        return result;
+    public static int calculateWithCalls() {
+        return getFirst() + getSecond();
+    }
+
+    private static int getFirst() {
+        return 10;
+    }
+
+    private static int getSecond() {
+        return 20;
     }
 
     public static void main(String[] args) {
-
-        int output = calculate(5);
-
-        System.out.println(output);
+        System.out.println(calculate(4, 7));
     }
 }
