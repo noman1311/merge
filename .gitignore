@@ -26,31 +26,23 @@ __pycache__/
 # Experiment logs
 /logs/
 
-# OS and editor artifacts
-.DS_Store
-Thumbs.db
+# Large adversarial JSONL dumps (keep JSON metrics/stats/audits tracked)
+results/adversarial/*.jsonl
+results/adversarial/**/*.jsonl
+adversarial/results/
+adversarial/logs/
+adversarial/datasets/
 
-# Python
-.venv/
-__pycache__/
-*.py[cod]
-
-# Java / Maven
+# Java / Maven build outputs
 **/target/
+adversarial/java_ast_engine/build/
+*.class
 **/.classpath
 **/.project
 **/.settings/
 
-# IDE
+# IDE & OS artifacts
 .idea/
 .vscode/
-
-# Experiment outputs
-adversarial/results/
-adversarial/logs/
-
-# Generated datasets
-adversarial/datasets/
-
-# Large model files
-checkpoints/
+.DS_Store
+Thumbs.db
