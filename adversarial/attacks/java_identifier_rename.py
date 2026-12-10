@@ -6,6 +6,7 @@ skipped. Parsing is a syntax check, not proof of semantic equivalence.
 """
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass
 from typing import Optional
 
@@ -24,6 +25,11 @@ class RenameResult:
     new_name: Optional[str] = None
     reason: str = ""
     references_changed: int = 0
+    diagnostics: dict = None
+
+    def __post_init__(self):
+        if self.diagnostics is None:
+            self.diagnostics = {}
 
 
 def _line_col_to_offset(source: str, line: int, column: int) -> Optional[int]:
@@ -119,10 +125,15 @@ def rename_one_parameter(source: str, seed: int = 0) -> RenameResult:
     if not methods:
         return RenameResult(source, False, reason="no_method_declaration")
 
+    skip_reasons = Counter()
+    methods_with_parameters = 0
+
     for method_index, method in enumerate(methods):
         params = list(getattr(method, "parameters", None) or [])
         if not params:
+            skip_reasons["no_parameters"] += 1
             continue
+        methods_with_parameters += 1
         nodes = list(_walk(method))
 
         # Reject methods with nested declarations: resolving captured variables
@@ -130,6 +141,7 @@ def rename_one_parameter(source: str, seed: int = 0) -> RenameResult:
         nested_declarations = [n for n in nodes if n is not method and
                                isinstance(n, (MethodDeclaration, ConstructorDeclaration))]
         if nested_declarations:
+            skip_reasons["unsupported_nested_declaration"] += 1
             continue
 
         declaration_types = {
@@ -145,12 +157,15 @@ def rename_one_parameter(source: str, seed: int = 0) -> RenameResult:
 
         method_pos = getattr(method, "position", None)
         if method_pos is None:
+            skip_reasons["declaration_position_missing"] += 1
             continue
         method_start = _line_col_to_offset(source, method_pos.line, method_pos.column)
         if method_start is None:
+            skip_reasons["declaration_position_missing"] += 1
             continue
         body_open = source.find("{", method_start)
         if body_open < 0:
+            skip_reasons["declaration_position_missing"] += 1
             continue
 
         for param_index, param in enumerate(params):
@@ -165,6 +180,7 @@ def rename_one_parameter(source: str, seed: int = 0) -> RenameResult:
                 and getattr(n, "name", None) == old
             )
             if declarations != 1:
+                skip_reasons["shadowing_detected"] += 1
                 continue
 
             ref_offsets = []
@@ -181,6 +197,7 @@ def rename_one_parameter(source: str, seed: int = 0) -> RenameResult:
                     break
 
             if unsafe:
+                skip_reasons["method_reference_detected"] += 1
                 continue
             # Bare uses: foo(parameter), return parameter, parameter[index], etc.
             for ref in member_refs:
@@ -201,6 +218,7 @@ def rename_one_parameter(source: str, seed: int = 0) -> RenameResult:
                         break
                     ref_offsets.append(off)
             if unsafe:
+                skip_reasons["reference_position_missing"] += 1
                 continue
 
             # Parameter used as method receiver: parameter.method(...)
@@ -212,6 +230,7 @@ def rename_one_parameter(source: str, seed: int = 0) -> RenameResult:
                         break
                     ref_offsets.append(off)
             if unsafe:
+                skip_reasons["reference_position_missing"] += 1
                 continue
 
             # Find exactly one parameter declaration token between method start
@@ -225,14 +244,17 @@ def rename_one_parameter(source: str, seed: int = 0) -> RenameResult:
                         and source[off:off + len(old)] == old):
                     declaration_offsets.append(off)
             if len(declaration_offsets) != 1:
+                skip_reasons["declaration_position_missing"] += 1
                 continue
 
             # Ensure all edits are distinct and inside the method body/signature.
             edits = [(declaration_offsets[0], declaration_offsets[0] + len(old))]
             edits.extend((off, off + len(old)) for off in ref_offsets)
             if len({start for start, _ in edits}) != len(edits):
+                skip_reasons["invalid_edit_offsets"] += 1
                 continue
             if any(start < 0 or end > len(source) for start, end in edits):
+                skip_reasons["invalid_edit_offsets"] += 1
                 continue
 
             used = {t.value for t in tokens} | local_decl_names
@@ -244,11 +266,29 @@ def rename_one_parameter(source: str, seed: int = 0) -> RenameResult:
             try:
                 _parse_wrapped(changed)
             except Exception:
+                skip_reasons["transformed_parse_failed"] += 1
                 continue
 
             return RenameResult(
-                code=changed, changed=True, old_name=old, new_name=new,
-                reason="ast_parameter_rename", references_changed=len(ref_offsets)
+                code=changed,
+                changed=True,
+                old_name=old,
+                new_name=new,
+                reason="ast_parameter_rename",
+                references_changed=len(ref_offsets),
+                diagnostics=dict(skip_reasons),
             )
 
-    return RenameResult(source, False, reason="no_unambiguous_parameter_candidate")
+    if not methods_with_parameters and not skip_reasons:
+        reason = "no_parameters"
+    elif skip_reasons:
+        reason = skip_reasons.most_common(1)[0][0]
+    else:
+        reason = "no_eligible_parameter"
+
+    return RenameResult(
+        source,
+        False,
+        reason=reason,
+        diagnostics=dict(skip_reasons),
+    )

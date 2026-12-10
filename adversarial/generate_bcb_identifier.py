@@ -1,5 +1,6 @@
 """Generate AST-guided parameter-renaming variants from the full BCB test split."""
 import argparse
+from collections import Counter
 import json
 import random
 from pathlib import Path
@@ -27,21 +28,39 @@ def main():
     output = Path(args.output_jsonl)
     output.parent.mkdir(parents=True, exist_ok=True)
 
-    stats = {"test_examples_considered": min(limit, len(dataset)), "variants_written": 0,
-             "unchanged_or_skipped": 0, "parse_failed": 0, "no_candidate": 0,
-             "syntax_validated_variants": 0}
+    stats = {
+        "test_examples_considered": min(limit, len(dataset)),
+        "side_attempts": 0,
+        "variants_written": 0,
+        "unchanged_or_skipped": 0,
+        "parse_failed": 0,
+        "no_candidate": 0,
+        "syntax_validated_variants": 0,
+        "unique_original_pairs_attacked": 0,
+        "attacked_side_a": 0,
+        "attacked_side_b": 0,
+    }
+
+    skip_reasons = Counter()
+    attacked_originals = set()
+
     with output.open("w", encoding="utf-8") as f:
         for i, sample in enumerate(dataset.samples[:limit]):
             sample_idx, id_a, id_b, label, clone_type, raw_line = sample
             code_a, code_b = dataset.code_map[id_a], dataset.code_map[id_b]
             for side, code in (("a", code_a), ("b", code_b)):
+                stats["side_attempts"] += 1
                 result = rename_one_parameter(code, seed=args.seed + i * 2 + (side == "b"))
                 if not result.changed:
                     stats["unchanged_or_skipped"] += 1
+
+                    skip_reasons[result.reason] += 1
+
                     if result.reason.startswith("java_parse_failed"):
                         stats["parse_failed"] += 1
                     else:
                         stats["no_candidate"] += 1
+
                     continue
                 changed_a = result.code if side == "a" else code_a
                 changed_b = result.code if side == "b" else code_b
@@ -63,7 +82,15 @@ def main():
                 f.write(json.dumps(row, ensure_ascii=False) + "\n")
                 stats["variants_written"] += 1
                 stats["syntax_validated_variants"] += 1
+                attacked_originals.add(i)
+                stats[f"attacked_side_{side}"] += 1
 
+    stats["unique_original_pairs_attacked"] = len(attacked_originals)
+    stats["skip_reasons"] = dict(skip_reasons)
+    stats["coverage_rate"] = (
+        len(attacked_originals) / stats["test_examples_considered"]
+        if stats["test_examples_considered"] else 0
+    )
     stats["output_jsonl"] = str(output)
     stats["seed"] = args.seed
     stats["validation_note"] = "AST parse success before/after is a syntax check, not a proof of behavioral equivalence."
