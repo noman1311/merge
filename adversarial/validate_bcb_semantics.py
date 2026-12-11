@@ -35,6 +35,10 @@ def validate_row(row):
         "sample_id": row.get("sample_id"),
         "attack_side": side,
         "renamed_identifier": row.get("renamed_identifier"),
+        "operator": (row.get("transformation") or {}).get("operator"),
+        "attack_name": row.get("attack_name"),
+        "original_code": original,
+        "transformed_code": transformed,
         **result,
     }
 

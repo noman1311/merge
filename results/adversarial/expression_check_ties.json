@@ -1,0 +1,31 @@
+{
+  "safety_counts": {
+    "safe": 875,
+    "field_or_unresolved": 115
+  },
+  "visible_variants": 627,
+  "all": {
+    "variants": 990,
+    "initially_correct_originals": 328,
+    "successful_originals": 0,
+    "asr_percent": 0.0,
+    "mean_abs_prob_shift": 0.0014211008927286274,
+    "max_abs_prob_shift": 0.01824203133583069
+  },
+  "visible": {
+    "variants": 627,
+    "initially_correct_originals": 298,
+    "successful_originals": 0,
+    "asr_percent": 0.0,
+    "mean_abs_prob_shift": 0.0017303465471931242,
+    "max_abs_prob_shift": 0.01824203133583069
+  },
+  "safe_and_visible": {
+    "variants": 535,
+    "initially_correct_originals": 266,
+    "successful_originals": 0,
+    "asr_percent": 0.0,
+    "mean_abs_prob_shift": 0.001614526095234345,
+    "max_abs_prob_shift": 0.017181456089019775
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "settings": {
+    "checkpoint_dir": "checkpoints/merged_unixcoder_wudi",
+    "output_jsonl": "results/adversarial/random_wudi.jsonl",
+    "dataset_dir": null,
+    "max_pairs": 500,
+    "max_edits": 10,
+    "max_candidates": 1,
+    "batch_size": 32,
+    "seed": 2027
+  },
+  "all": {
+    "attacked": 494,
+    "successful": 15,
+    "asr_percent": 3.0364372469635628,
+    "mean_prob_drop": 0.02886784874962168,
+    "mean_queries": 9.882591093117409
+  },
+  "clone_pairs": {
+    "attacked": 57,
+    "successful": 8,
+    "asr_percent": 14.035087719298245,
+    "mean_prob_drop": 0.13491456065132393,
+    "mean_queries": 9.403508771929825
+  },
+  "non_clone_pairs": {
+    "attacked": 437,
+    "successful": 7,
+    "asr_percent": 1.6018306636155606,
+    "mean_prob_drop": 0.015035668936356168,
+    "mean_queries": 9.94508009153318
+  },
+  "edit_types_in_successes": {
+    "rename": 78,
+    "dead_code": 12,
+    "format": 1,
+    "swap": 1
+  }
+}

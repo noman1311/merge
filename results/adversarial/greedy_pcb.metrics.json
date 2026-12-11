@@ -1,0 +1,39 @@
+{
+  "settings": {
+    "checkpoint_dir": "checkpoints/merged_unixcoder_pcb",
+    "output_jsonl": "results/adversarial/greedy_pcb.jsonl",
+    "dataset_dir": null,
+    "max_pairs": 500,
+    "max_edits": 10,
+    "max_candidates": 32,
+    "batch_size": 32,
+    "seed": 2027
+  },
+  "all": {
+    "attacked": 492,
+    "successful": 209,
+    "asr_percent": 42.479674796747965,
+    "mean_prob_drop": 0.3704107797041401,
+    "mean_queries": 252.6382113821138
+  },
+  "clone_pairs": {
+    "attacked": 57,
+    "successful": 42,
+    "asr_percent": 73.6842105263158,
+    "mean_prob_drop": 0.616915962781365,
+    "mean_queries": 139.47368421052633
+  },
+  "non_clone_pairs": {
+    "attacked": 435,
+    "successful": 167,
+    "asr_percent": 38.39080459770115,
+    "mean_prob_drop": 0.33811010054229684,
+    "mean_queries": 267.46666666666664
+  },
+  "edit_types_in_successes": {
+    "rename": 809,
+    "dead_code": 276,
+    "format": 5,
+    "swap": 1
+  }
+}

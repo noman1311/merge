@@ -1,0 +1,39 @@
+{
+  "settings": {
+    "checkpoint_dir": "checkpoints/merged_unixcoder_ties",
+    "output_jsonl": "results/adversarial/random_ties.jsonl",
+    "dataset_dir": null,
+    "max_pairs": 500,
+    "max_edits": 10,
+    "max_candidates": 1,
+    "batch_size": 32,
+    "seed": 2027
+  },
+  "all": {
+    "attacked": 486,
+    "successful": 22,
+    "asr_percent": 4.526748971193416,
+    "mean_prob_drop": 0.04183374458747636,
+    "mean_queries": 9.77366255144033
+  },
+  "clone_pairs": {
+    "attacked": 58,
+    "successful": 10,
+    "asr_percent": 17.24137931034483,
+    "mean_prob_drop": 0.09943247316726322,
+    "mean_queries": 9.017241379310345
+  },
+  "non_clone_pairs": {
+    "attacked": 428,
+    "successful": 12,
+    "asr_percent": 2.803738317757009,
+    "mean_prob_drop": 0.03402830940610337,
+    "mean_queries": 9.876168224299066
+  },
+  "edit_types_in_successes": {
+    "dead_code": 24,
+    "rename": 79,
+    "format": 4,
+    "swap": 3
+  }
+}

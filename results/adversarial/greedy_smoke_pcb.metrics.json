@@ -1,0 +1,37 @@
+{
+  "settings": {
+    "checkpoint_dir": "checkpoints/merged_unixcoder_pcb",
+    "output_jsonl": "results/adversarial/greedy_smoke_pcb.jsonl",
+    "dataset_dir": null,
+    "max_pairs": 20,
+    "max_edits": 10,
+    "max_candidates": 32,
+    "batch_size": 32,
+    "seed": 2027
+  },
+  "all": {
+    "attacked": 20,
+    "successful": 7,
+    "asr_percent": 35.0,
+    "mean_prob_drop": 0.33302535796537996,
+    "mean_queries": 273.6
+  },
+  "clone_pairs": {
+    "attacked": 2,
+    "successful": 2,
+    "asr_percent": 100.0,
+    "mean_prob_drop": 0.7511303359642625,
+    "mean_queries": 48.0
+  },
+  "non_clone_pairs": {
+    "attacked": 18,
+    "successful": 5,
+    "asr_percent": 27.77777777777778,
+    "mean_prob_drop": 0.2865692492988374,
+    "mean_queries": 298.6666666666667
+  },
+  "edit_types_in_successes": {
+    "rename": 31,
+    "dead_code": 11
+  }
+}

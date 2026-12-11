@@ -1,0 +1,39 @@
+{
+  "settings": {
+    "checkpoint_dir": "checkpoints/merged_unixcoder_ties",
+    "output_jsonl": "results/adversarial/greedy_ties.jsonl",
+    "dataset_dir": null,
+    "max_pairs": 500,
+    "max_edits": 10,
+    "max_candidates": 32,
+    "batch_size": 32,
+    "seed": 2027
+  },
+  "all": {
+    "attacked": 486,
+    "successful": 386,
+    "asr_percent": 79.42386831275721,
+    "mean_prob_drop": 0.3671645368200271,
+    "mean_queries": 196.28600823045267
+  },
+  "clone_pairs": {
+    "attacked": 58,
+    "successful": 56,
+    "asr_percent": 96.55172413793103,
+    "mean_prob_drop": 0.4834484861328684,
+    "mean_queries": 111.94827586206897
+  },
+  "non_clone_pairs": {
+    "attacked": 428,
+    "successful": 330,
+    "asr_percent": 77.10280373831776,
+    "mean_prob_drop": 0.35140643153931495,
+    "mean_queries": 207.71495327102804
+  },
+  "edit_types_in_successes": {
+    "dead_code": 653,
+    "rename": 1351,
+    "format": 7,
+    "swap": 4
+  }
+}
