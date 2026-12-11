@@ -194,6 +194,7 @@ def main():
     p.add_argument("--max_candidates", type=int, default=32, help="per step")
     p.add_argument("--batch_size", type=int, default=32)
     p.add_argument("--seed", type=int, default=2027)
+    p.add_argument("--shuffle_pairs", action="store_true")
     args = p.parse_args()
 
     import torch
@@ -242,7 +243,11 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     rows = []
     with out.open("w", encoding="utf-8") as f:
-        for i, sample in enumerate(tqdm(data.samples[:args.max_pairs])):
+        indices = range(min(args.max_pairs, len(data.samples)))
+        if args.shuffle_pairs:
+            indices = sorted(random.Random(args.seed).sample(range(len(data.samples)), len(indices)))
+        for i in tqdm(indices):
+            sample = data.samples[i]
             _, id_a, id_b, label, _, _ = sample
             label = int(label)
             pair = (data.code_map[id_a], data.code_map[id_b])
