@@ -1,0 +1,40 @@
+{
+  "settings": {
+    "checkpoint_dir": "checkpoints/merged_unixcoder_wudi",
+    "output_jsonl": "results/adversarial/final_greedy_merged_unixcoder_wudi.jsonl",
+    "dataset_dir": null,
+    "max_pairs": 2000,
+    "max_edits": 10,
+    "max_candidates": 32,
+    "batch_size": 32,
+    "seed": 2027,
+    "shuffle_pairs": true
+  },
+  "all": {
+    "attacked": 1961,
+    "successful": 941,
+    "asr_percent": 47.985721570627234,
+    "mean_prob_drop": 0.42182651680474514,
+    "mean_queries": 238.05813360530342
+  },
+  "clone_pairs": {
+    "attacked": 260,
+    "successful": 214,
+    "asr_percent": 82.3076923076923,
+    "mean_prob_drop": 0.74281794658805,
+    "mean_queries": 125.32692307692308
+  },
+  "non_clone_pairs": {
+    "attacked": 1701,
+    "successful": 727,
+    "asr_percent": 42.73956496178718,
+    "mean_prob_drop": 0.37276257104127697,
+    "mean_queries": 255.28924162257496
+  },
+  "edit_types_in_successes": {
+    "rename": 3588,
+    "dead_code": 907,
+    "format": 12,
+    "swap": 7
+  }
+}

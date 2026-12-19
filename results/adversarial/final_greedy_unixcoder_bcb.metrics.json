@@ -1,0 +1,40 @@
+{
+  "settings": {
+    "checkpoint_dir": "checkpoints/unixcoder_bcb",
+    "output_jsonl": "results/adversarial/final_greedy_unixcoder_bcb.jsonl",
+    "dataset_dir": null,
+    "max_pairs": 2000,
+    "max_edits": 10,
+    "max_candidates": 32,
+    "batch_size": 32,
+    "seed": 2027,
+    "shuffle_pairs": true
+  },
+  "all": {
+    "attacked": 1966,
+    "successful": 1072,
+    "asr_percent": 54.526958290946084,
+    "mean_prob_drop": 0.4915332328892862,
+    "mean_queries": 222.69633774160732
+  },
+  "clone_pairs": {
+    "attacked": 261,
+    "successful": 208,
+    "asr_percent": 79.69348659003832,
+    "mean_prob_drop": 0.7170983149338818,
+    "mean_queries": 136.40613026819923
+  },
+  "non_clone_pairs": {
+    "attacked": 1705,
+    "successful": 864,
+    "asr_percent": 50.67448680351906,
+    "mean_prob_drop": 0.4570039153446296,
+    "mean_queries": 235.90557184750733
+  },
+  "edit_types_in_successes": {
+    "rename": 4003,
+    "dead_code": 818,
+    "format": 26,
+    "swap": 24
+  }
+}

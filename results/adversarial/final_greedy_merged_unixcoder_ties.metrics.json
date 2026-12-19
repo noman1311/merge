@@ -1,0 +1,40 @@
+{
+  "settings": {
+    "checkpoint_dir": "checkpoints/merged_unixcoder_ties",
+    "output_jsonl": "results/adversarial/final_greedy_merged_unixcoder_ties.jsonl",
+    "dataset_dir": null,
+    "max_pairs": 2000,
+    "max_edits": 10,
+    "max_candidates": 32,
+    "batch_size": 32,
+    "seed": 2027,
+    "shuffle_pairs": true
+  },
+  "all": {
+    "attacked": 1919,
+    "successful": 1527,
+    "asr_percent": 79.57269411151641,
+    "mean_prob_drop": 0.36452052800480805,
+    "mean_queries": 186.1657113079729
+  },
+  "clone_pairs": {
+    "attacked": 254,
+    "successful": 242,
+    "asr_percent": 95.2755905511811,
+    "mean_prob_drop": 0.48087479326668686,
+    "mean_queries": 106.78740157480316
+  },
+  "non_clone_pairs": {
+    "attacked": 1665,
+    "successful": 1285,
+    "asr_percent": 77.17717717717717,
+    "mean_prob_drop": 0.34677038783873165,
+    "mean_queries": 198.27507507507508
+  },
+  "edit_types_in_successes": {
+    "dead_code": 2310,
+    "rename": 5019,
+    "format": 17,
+    "swap": 5
+  }
+}
