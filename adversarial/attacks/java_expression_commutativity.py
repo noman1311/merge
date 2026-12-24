@@ -67,6 +67,8 @@ def _simple_operand_span(source: str, node):
         expected = node.member
 
     elif isinstance(node, Literal):
+        if node.prefix_operators or node.postfix_operators or node.selectors:
+            return None
         expected = node.value
 
     else:
